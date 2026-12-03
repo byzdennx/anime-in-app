@@ -1,0 +1,6 @@
+{
+  "name": "Anime-in",
+  "description": "Streaming anime berkarakter dengan Glassmorphism Vintage, multi-source API, AdGuard bawaan, Streak & Rank oleh EpannXD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

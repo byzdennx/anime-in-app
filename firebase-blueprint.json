@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public social profile card and gamification summary (no PII).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Display name shown in chat and profile" },
+        "photoUrl": { "type": "string", "description": "Optional avatar URL" },
+        "rankTitle": { "type": "string", "description": "Current archive rank title" },
+        "rankLevel": { "type": "integer", "description": "Numeric rank level 0..10" },
+        "streakDays": { "type": "integer", "description": "Current active watch streak in days" },
+        "bestStreak": { "type": "integer", "description": "Highest streak achieved" },
+        "xp": { "type": "integer", "description": "Experience points" },
+        "verifiedAge": { "type": "boolean", "description": "Server-verified 17+ flag" },
+        "mutedPrivate": { "type": "boolean", "description": "Suppresses DM push notifications" },
+        "mutedUntilMs": { "type": "integer", "description": "Optional mute expiry epoch ms" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "RBAC role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "rankTitle", "rankLevel", "streakDays", "bestStreak", "xp", "verifiedAge", "mutedPrivate", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Owner-isolated PII, FCM token, and birth date record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "fcmToken": { "type": "string" },
+        "birthDateIso": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "updatedAt"]
+    },
+    "PublicChatMessage": {
+      "title": "PublicChatMessage",
+      "description": "Text-only global chat message with optional anime share metadata.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "authorRank": { "type": "string" },
+        "text": { "type": "string" },
+        "replyToId": { "type": "string" },
+        "replyToAuthor": { "type": "string" },
+        "replyToPreview": { "type": "string" },
+        "animeSlug": { "type": "string" },
+        "animeTitle": { "type": "string" },
+        "animePoster": { "type": "string" },
+        "animeSource": { "type": "string" },
+        "animeEpisode": { "type": "string" },
+        "reactions": { "type": "object" },
+        "hidden": { "type": "boolean" },
+        "reportCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "authorRank", "text", "reactions", "hidden", "reportCount", "createdAt", "updatedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Directional follow edge used to determine mutual follow for DMs.",
+      "type": "object",
+      "properties": {
+        "followerUid": { "type": "string" },
+        "followingUid": { "type": "string" },
+        "followerName": { "type": "string" },
+        "followingName": { "type": "string" },
+        "followerPhoto": { "type": "string" },
+        "followingPhoto": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerUid", "followingUid", "followerName", "followingName", "createdAt"]
+    },
+    "DmThread": {
+      "title": "DmThread",
+      "description": "Direct message thread between two mutually following users.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "object" },
+        "lastMessage": { "type": "string" },
+        "lastSenderUid": { "type": "string" },
+        "mutedBy": { "type": "array" },
+        "typingUids": { "type": "array" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "memberNames", "lastMessage", "mutedBy", "typingUids", "readBy", "createdAt", "updatedAt"]
+    },
+    "DmMessage": {
+      "title": "DmMessage",
+      "description": "Text-only direct message inside a mutual DM thread.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "text": { "type": "string" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "memberUids", "text", "readBy", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User notification entry across episode, anime, DM, and system channels.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "channel": { "type": "string", "enum": ["episode", "anime", "dm", "system"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "deepLink": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "channel", "title", "body", "read", "createdAt", "updatedAt"]
+    },
+    "AnimeUpdatesCache": {
+      "title": "AnimeUpdatesCache",
+      "description": "Tracks latest episode snapshots for a user's watchlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "trackedSlugs": { "type": "array" },
+        "lastKnownEpisodes": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "trackedSlugs", "lastKnownEpisodes", "updatedAt"]
+    },
+    "ChangelogEntry": {
+      "title": "ChangelogEntry",
+      "description": "App release changelog pushed by admins.",
+      "type": "object",
+      "properties": {
+        "versionName": { "type": "string" },
+        "versionCode": { "type": "integer" },
+        "title": { "type": "string" },
+        "notes": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["versionName", "versionCode", "title", "notes", "published", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Abuse report submitted by authenticated users for chat or users.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["chat", "user"] },
+        "targetId": { "type": "string" },
+        "targetAuthorUid": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AdminAuditEntry": {
+      "title": "AdminAuditEntry",
+      "description": "Immutable admin action audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "action": { "type": "string" },
+        "targetPath": { "type": "string" },
+        "detail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "action", "targetPath", "detail", "createdAt"]
+    },
+    "SystemConfig": {
+      "title": "SystemConfig",
+      "description": "Global feature toggles, active sources, and security flags.",
+      "type": "object",
+      "properties": {
+        "enabledSources": { "type": "array" },
+        "publicChatEnabled": { "type": "boolean" },
+        "maintenanceMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["enabledSources", "publicChatEnabled", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User social profiles and gamification stats"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Owner-isolated PII, FCM token, and birth date"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Trusted admin lookup table"
+    },
+    "/publicChat/{msgId}": {
+      "schema": { "$ref": "#/entities/PublicChatMessage" },
+      "description": "Global public chat room messages"
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Follow relationships keyed by followerUid_followingUid"
+    },
+    "/dmThreads/{threadId}": {
+      "schema": { "$ref": "#/entities/DmThread" },
+      "description": "Private mutual-follow DM threads"
+    },
+    "/dmThreads/{threadId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/DmMessage" },
+      "description": "Direct messages within a DM thread"
+    },
+    "/notifications/{userId}/items/{nid}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notification center feed"
+    },
+    "/animeUpdates/{userId}": {
+      "schema": { "$ref": "#/entities/AnimeUpdatesCache" },
+      "description": "Episode update cache per user"
+    },
+    "/changelog/{id}": {
+      "schema": { "$ref": "#/entities/ChangelogEntry" },
+      "description": "In-app changelog notes"
+    },
+    "/reports/{id}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Chat and user moderation reports"
+    },
+    "/adminAudit/{id}": {
+      "schema": { "$ref": "#/entities/AdminAuditEntry" },
+      "description": "Immutable log of admin mutations"
+    },
+    "/systemConfig/{id}": {
+      "schema": { "$ref": "#/entities/SystemConfig" },
+      "description": "Remote admin system configuration"
+    }
+  }
+}
