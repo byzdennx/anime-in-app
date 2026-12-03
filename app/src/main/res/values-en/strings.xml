@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Anime-in</string>
+    <string name="brand_tagline">Characterful Anime Archive &amp; Streaming</string>
+    <string name="made_by_epannxd">Hand-crafted by EpannXD</string>
+    <string name="splash_by">by EpannXD</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_watchlist">Archive</string>
+    <string name="nav_profile">Profile</string>
+
+    <string name="onboarding_title">Choose Your Screening Room</string>
+    <string name="onboarding_subtitle">You can switch themes anytime in Settings without restarting.</string>
+    <string name="onboarding_source_title">Pick Primary Source</string>
+    <string name="onboarding_source_subtitle">If one server acts up, Anime-in automatically tries a backup.</string>
+    <string name="onboarding_start">Start Watching</string>
+
+    <string name="home_continue_watching">Keep watching?</string>
+    <string name="home_continue_ep">Resume Ep %1$s</string>
+    <string name="home_top_10">Top Picks</string>
+    <string name="home_latest_episodes">Fresh Releases</string>
+    <string name="home_movies">Feature Films</string>
+    <string name="home_browse_genres">Browse Genres</string>
+    <string name="home_streak_days">%1$d days</string>
+    <string name="home_streak_broken">Streak paused. Watch 1 minute today to reignite it!</string>
+    <string name="home_source_badge">Source: %1$s</string>
+
+    <string name="error_server_ngambek">Server is taking a breather, try again in a moment.</string>
+    <string name="error_retry">Reload</string>
+    <string name="back">Back</string>
+</resources>

@@ -1,0 +1,123 @@
+<resources>
+    <string name="app_name">Anime-in</string>
+    <string name="brand_tagline">Arsip &amp; Streaming Anime Berkarakter</string>
+    <string name="made_by_epannxd">Dibuat ngoprek sama EpannXD</string>
+    <string name="splash_by">oleh EpannXD</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_search">Cari</string>
+    <string name="nav_schedule">Jadwal</string>
+    <string name="nav_watchlist">Arsipku</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">Pilih Nuansa Ruang Nontonmu</string>
+    <string name="onboarding_subtitle">Bisa diganti kapan saja di Pengaturan tanpa perlu restart.</string>
+    <string name="onboarding_source_title">Pilih Sumber Utama</string>
+    <string name="onboarding_source_subtitle">Kalau satu server lagi ngambek, Anime-in otomatis nyari cadangan.</string>
+    <string name="onboarding_start">Mulai Nonton</string>
+
+    <!-- Themes -->
+    <string name="theme_vintage_glass">Vintage Glass</string>
+    <string name="theme_vintage_desc">Kertas krem, tinta hangat, kaca buram ala cetak klasik.</string>
+    <string name="theme_liquid_glass">Liquid Glass</string>
+    <string name="theme_liquid_desc">Refraksi cair modern, mesh teal-biru dan kilau spekular.</string>
+    <string name="theme_comic_style">Comic Style</string>
+    <string name="theme_comic_desc">Halftone cetak komik, garis tinta tebal, warna pop.</string>
+    <string name="theme_mono_ink">Mono Ink</string>
+    <string name="theme_mono_desc">Monokrom ala halaman manga dengan satu aksen tajam.</string>
+
+    <!-- Home -->
+    <string name="home_continue_watching">Lanjut nonton?</string>
+    <string name="home_continue_ep">Lanjut Ep %1$s</string>
+    <string name="home_top_10">Pilihan Teratas</string>
+    <string name="home_latest_episodes">Baru Rilis</string>
+    <string name="home_movies">Layar Lebar &amp; Movie</string>
+    <string name="home_browse_genres">Jelajah Genre</string>
+    <string name="home_streak_days">%1$d hari</string>
+    <string name="home_streak_broken">Yah, streak sempat putus. Yuk nyalain lagi hari ini!</string>
+    <string name="home_source_badge">Sumber: %1$s</string>
+
+    <!-- Search & Browse -->
+    <string name="search_hint">Cari judul anime atau genre...</string>
+    <string name="search_recent">Pencarian Terakhir</string>
+    <string name="search_clear_history">Hapus</string>
+    <string name="search_empty_title">Ketik judul dulu biar ketemu</string>
+    <string name="search_empty_desc">Coba cari One Piece, Frieren, atau judul favoritmu.</string>
+    <string name="search_no_result_title">Nggak ketemu di arsip</string>
+    <string name="search_no_result_desc">Coba kata kunci lain atau ganti sumber API di Pengaturan.</string>
+    <string name="browse_title">Jelajah Katalog</string>
+    <string name="browse_filter_order">Urutan</string>
+    <string name="browse_filter_type">Tipe</string>
+    <string name="browse_filter_status">Status</string>
+
+    <!-- Detail -->
+    <string name="detail_watch_now">Putar Sekarang</string>
+    <string name="detail_continue_ep">Lanjut Ep %1$s</string>
+    <string name="detail_watchlist_add">Simpan ke Arsip</string>
+    <string name="detail_watchlist_saved">Tersimpan</string>
+    <string name="detail_synopsis">Sinopsis</string>
+    <string name="detail_read_more">Baca selengkapnya</string>
+    <string name="detail_read_less">Ringkas</string>
+    <string name="detail_episodes">Daftar Episode (%1$d)</string>
+    <string name="detail_score">Skor %1$s</string>
+
+    <!-- Player -->
+    <string name="player_loading">Menyiapkan proyektor...</string>
+    <string name="player_fallback_trying">Server utama ngambek, mencoba sumber cadangan %1$s...</string>
+    <string name="player_quality">Kualitas</string>
+    <string name="player_server">Server</string>
+    <string name="player_speed">Kecepatan</string>
+    <string name="player_prev_ep">Ep Sebelumnya</string>
+    <string name="player_next_ep">Ep Berikutnya</string>
+    <string name="player_open_external">Player Luar</string>
+    <string name="player_error_title">Proyektor macet</string>
+    <string name="player_retry">Coba Lagi</string>
+
+    <!-- Schedule -->
+    <string name="schedule_title">Jadwal Tayang Mingguan</string>
+    <string name="schedule_empty">Nggak ada jadwal rilis di hari ini.</string>
+
+    <!-- Watchlist & History -->
+    <string name="watchlist_tab_saved">Tersimpan</string>
+    <string name="watchlist_tab_history">Riwayat</string>
+    <string name="watchlist_empty_title">Arsip masih kosong</string>
+    <string name="watchlist_empty_desc">Simpan anime favoritmu biar gampang dicari nanti.</string>
+    <string name="history_empty_title">Belum ada riwayat nih.</string>
+    <string name="history_empty_desc">Tonton satu episode dulu, nanti progresmu muncul di sini.</string>
+
+    <!-- Profile, Streak, Rank -->
+    <string name="profile_title">Catatan Penonton</string>
+    <string name="profile_streak_title">Streak Harian</string>
+    <string name="profile_streak_rule">Nonton minimal 1 menit setiap hari untuk menjaga api streak.</string>
+    <string name="profile_freeze_use">Pakai Freeze Minggu Ini</string>
+    <string name="profile_freeze_used">Freeze minggu ini sudah dipakai</string>
+    <string name="profile_stats_episodes">Episode Selesai</string>
+    <string name="profile_stats_hours">Total Jam</string>
+    <string name="profile_stats_best_streak">Rekor Streak</string>
+    <string name="profile_badges_title">Segel Rank Terbuka</string>
+
+    <!-- Settings & About -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_theme_section">Tampilan &amp; Atmosfer</string>
+    <string name="settings_source_section">Sumber Streaming API</string>
+    <string name="settings_auto_fallback">Auto Fallback Sumber</string>
+    <string name="settings_auto_fallback_desc">Otomatis cari ke server lain saat stream utama gagal.</string>
+    <string name="settings_adguard_title">AdGuard Bawaan</string>
+    <string name="settings_adguard_active">AdGuard: aktif · %1$d request diblokir sesi ini</string>
+    <string name="settings_adguard_inactive">AdGuard: nonaktif · proteksi dimatikan</string>
+    <string name="settings_clear_cache">Bersihkan Cache Gambar &amp; HTTP</string>
+    <string name="settings_cache_cleared">Cache dibersihkan.</string>
+    <string name="settings_about">Tentang Anime-in &amp; EpannXD</string>
+
+    <string name="about_title">Tentang Aplikasi</string>
+    <string name="about_version">Versi %1$s</string>
+    <string name="about_story">Anime-in diracik manual oleh EpannXD tanpa template generik: memadukan 4 tema berkarakter, proteksi AdGuard di layer jaringan, Ruang Publik &amp; DM mutual via Firebase, Picture-in-Picture, pembaruan GitHub terverifikasi SHA-256, serta 5 sumber streaming dengan gerbang usia 17+.</string>
+    <string name="about_licenses_title">Pustaka Terbuka</string>
+
+    <!-- Errors -->
+    <string name="error_server_ngambek">Server lagi ngambek, coba lagi bentar ya.</string>
+    <string name="error_retry">Muat Ulang</string>
+    <string name="back">Kembali</string>
+</resources>
